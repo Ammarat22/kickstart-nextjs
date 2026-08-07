@@ -77,19 +77,27 @@ Ce fichier est lu automatiquement par Claude à chaque conversation. Il document
 
 ```
 src/app/
-├── (auth)/                         # Groupe auth (sign-in, sign-up, forgot-password, reset-password)
-├── (account)/account/              # Espace utilisateur connecté
-│   ├── layout.tsx                  # Layout avec UserSidebar (sidebar blanche)
-│   ├── page.tsx                    # Accueil compte
-│   ├── profile/page.tsx            # Voir profil
-│   ├── profile/edit/page.tsx       # Modifier profil
-│   └── settings/change-password/  # Changer mot de passe
-├── (dashboard)/dashboard/          # Backoffice admin
-│   ├── layout.tsx                  # Layout avec AppSidebar (sidebar noire)
-│   ├── page.tsx                    # Accueil dashboard
-│   ├── users/                      # CRUD utilisateurs
-│   ├── posts/                      # CRUD posts
-│   └── comments/                   # CRUD commentaires
+├── page.tsx                        # Homepage racine
+├── layout.tsx                      # Layout global
+├── globals.css                     # Styles globaux
+├── (website)/                      # Groupe layout web (navbar, footer)
+│   ├── (auth)/                     # Groupe auth (sans sidebar)
+│   │   ├── sign-in/page.tsx
+│   │   ├── sign-up/page.tsx
+│   │   ├── forgot-password/page.tsx
+│   │   └── reset-password/page.tsx
+│   ├── account/                    # Espace utilisateur connecté
+│   │   ├── layout.tsx              # Layout avec UserSidebar (sidebar blanche)
+│   │   ├── page.tsx                # Accueil compte
+│   │   ├── profile/page.tsx        # Voir profil
+│   │   ├── profile/edit/page.tsx   # Modifier profil
+│   │   └── settings/change-password/page.tsx
+│   └── dashboard/                  # Backoffice admin
+│       ├── layout.tsx              # Layout avec AppSidebar (sidebar noire)
+│       ├── page.tsx                # Accueil dashboard
+│       ├── users/                  # CRUD utilisateurs
+│       ├── posts/                  # CRUD posts
+│       └── comments/               # CRUD commentaires
 └── api/                            # API Routes Next.js
     ├── auth/                       # login, register, session
     ├── users/[id]/
@@ -327,16 +335,38 @@ Les routes CRUD dashboard se construisent comme :
 
 ## Adapter le projet à un autre domaine
 
-### Exemple : ajouter une entité `products`
+Ce starter contient **3 entités métier complètes** comme exemple :
+
+- `users` — Gestion utilisateurs
+- `posts` — Articles/contenu
+- `comments` — Commentaires
+
+### Ajouter une nouvelle entité (ex: `products`)
 
 1. **Modèle** : créer `src/lib/products/models/product.model.ts`
 2. **Services** : créer `product.service.ts` + `product.client.service.ts`
 3. **API routes** : créer `src/app/api/products/route.ts` + `[id]/route.ts`
-4. **Pages** : créer `src/app/(website)/dashboard/products/` avec `page.tsx`, `[id]/page.tsx`, `create/page.tsx`, `edit/[id]/page.tsx`
-5. **Composants** : créer `src/components/features/dashboard/products/` avec list, detail, create-form, edit-form
+4. **Pages** : créer `src/app/(website)/dashboard/products/` avec :
+   - `page.tsx` (list)
+   - `[id]/page.tsx` (detail)
+   - `create/page.tsx` (création)
+   - `edit/[id]/page.tsx` (édition)
+5. **Composants** : créer `src/components/features/dashboard/products/` avec :
+   - `products-list.tsx`
+   - `products-detail.tsx`
+   - `products-create-form.tsx`
+   - `products-edit-form.tsx`
 6. **Routes** : ajouter `PRODUCTS: "/products"` dans `utils/routes.ts`
 7. **Sidebar** : ajouter l'entrée dans `app-sidebar.tsx` > `data.navMain`
 8. **Couleur** : choisir une couleur (ex: `violet`, `teal`, `cyan`) et l'appliquer dans les composants
+
+### Remplacer les entités existantes
+
+Si tu veux remplacer `users`, `posts`, `comments` par tes propres entités :
+
+1. Modifier les fichiers dans `src/lib/{entity}/`
+2. Adapter les pages/routes et composants associés
+3. Mettre à jour le sidebar et les routes
 
 ### Checklist par entité
 
@@ -349,7 +379,7 @@ Les routes CRUD dashboard se construisent comme :
 - [ ] `{entity}-detail.tsx` — hero + grille infos
 - [ ] `{entity}-create-form.tsx` — formulaire + validation
 - [ ] `{entity}-edit-form.tsx` — formulaire pré-rempli
-- [ ] Pages App Router (4 pages)
+- [ ] Pages App Router (4 pages sous `src/app/(website)/dashboard/{entity}/`)
 - [ ] Entrée dans `ROUTES` + sidebar
 
 ---
