@@ -1,54 +1,89 @@
 "use client";
 import React from "react";
 import ComponentCard from "../../common/ComponentCard";
-import Label from "../Label";
 import Input from "../input/InputField";
 import { EnvelopeIcon } from "../../../icons";
-import PhoneInput from "../group-input/PhoneInput";
+import { User, Lock, ArrowRight } from "lucide-react";
+import Button from "@/components/ui/button/Button";
 
 export default function InputGroup() {
-  const countries = [
-    { code: "US", label: "+1" },
-    { code: "GB", label: "+44" },
-    { code: "CA", label: "+1" },
-    { code: "AU", label: "+61" },
-  ];
-  const handlePhoneNumberChange = (phoneNumber: string) => {
-    console.log("Updated phone number:", phoneNumber);
-  };
+
   return (
-    <ComponentCard title="Input Group">
+    <ComponentCard title="Example Form with Input Icons">
       <div className="space-y-6">
         <div>
-          <Label>Email</Label>
           <div className="relative">
             <Input
-              placeholder="info@gmail.com"
+              placeholder="Username"
               type="text"
-              className="pl-[62px]"
+              className="pl-[42px]"
             />
-            <span className="absolute left-0 top-1/2 -translate-y-1/2 border-r border-gray-200 px-3.5 py-3 text-gray-500 dark:border-gray-800 dark:text-gray-400">
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 px-3.5 py-3 text-gray-500 dark:border-gray-800 dark:text-gray-400">
+              <User size={20} />
+            </span>
+          </div>
+        </div>
+        {/* Email */}
+        <div>
+          <div className="relative">
+            <Input
+              placeholder="Email Address"
+              type="text"
+              className="pl-[42px]"
+            />
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 px-3.5 py-3 text-gray-500 dark:border-gray-800 dark:text-gray-400">
               <EnvelopeIcon />
             </span>
           </div>
         </div>
+         {/* Password */}
         <div>
-          <Label>Phone</Label>
-          <PhoneInput
-            selectPosition="start"
-            countries={countries}
-            placeholder="+1 (555) 000-0000"
-            onChange={handlePhoneNumberChange}
-          />
-        </div>{" "}
+          <div className="relative">
+            <Input
+              placeholder="Password"
+              type="password"
+              className="pl-[42px]"
+            />
+
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 px-3.5 py-3 text-gray-500 dark:text-gray-400">
+              <Lock size={20} />
+            </span>
+          </div>
+        </div>
+
+        {/* Confirm Password */}
         <div>
-          <Label>Phone</Label>
-          <PhoneInput
-            selectPosition="end"
-            countries={countries}
-            placeholder="+1 (555) 000-0000"
-            onChange={handlePhoneNumberChange}
-          />
+          <div className="relative">
+            <Input
+              placeholder="Confirm Password"
+              type="password"
+              className="pl-[42px]"
+            />
+
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 px-3.5 py-3 text-gray-500 dark:text-gray-400">
+              <Lock size={20} />
+            </span>
+          </div>
+        </div>
+        <div className="flex items-center justify-between">
+          {/* Remember me */}
+          <label className="flex cursor-pointer items-center gap-2">
+            <input
+              type="checkbox"
+              className="h-4 w-4 rounded border-gray-300"
+            />
+            <span className="text-sm font-bold text-gray-700 dark:text-gray-300">
+              Remember me
+            </span>
+          </label>
+          {/* Create Account */}
+          <Button
+            type="button"
+            className="flex items-center gap-2 text-sm font-semibold text-blue-600 "
+          >
+            Create Account
+            <ArrowRight size={18} />
+          </Button>
         </div>
       </div>
     </ComponentCard>

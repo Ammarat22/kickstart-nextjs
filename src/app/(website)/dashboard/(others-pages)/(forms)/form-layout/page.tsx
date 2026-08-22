@@ -1,14 +1,9 @@
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
-import DefaultInputs from "@/components/form/form-elements/DefaultInputs";
-import DropzoneComponent from "@/components/form/form-elements/DropZone";
-import FileInputExample from "@/components/form/form-elements/FileInputExample";
-import InputGroup from "@/components/form/form-elements/InputGroup";
-import InputStates from "@/components/form/form-elements/InputStates";
-import CheckboxComponents from "@/components/form/form-layout/CheckboxComponents";
+import DefaultInputs from "@/components/form/form-layout/DefaultInputs";
+import FileInputExample from "@/components/form/form-layout/FileInputExample";
+import InputGroup from "@/components/form/form-layout/InputGroup";
 import RadioButtons from "@/components/form/form-layout/RadioButtons";
 import SelectInputs from "@/components/form/form-layout/SelectInputs";
-import TextAreaInput from "@/components/form/form-layout/TextAreaInput";
-import ToggleSwitch from "@/components/form/form-layout/ToggleSwitch";
 import { Metadata } from "next";
 import React from "react";
 
@@ -26,16 +21,11 @@ export default function FormLayout() {
         <div className="space-y-6">
           <DefaultInputs />
           <SelectInputs />
-          <TextAreaInput />
-          <InputStates />
         </div>
         <div className="space-y-6">
           <InputGroup />
           <FileInputExample />
-          <CheckboxComponents />
           <RadioButtons />
-          <ToggleSwitch />
-          <DropzoneComponent />
         </div>
       </div>
     </div>
