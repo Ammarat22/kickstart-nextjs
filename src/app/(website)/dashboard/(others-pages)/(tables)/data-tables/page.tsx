@@ -8,14 +8,14 @@ import React from "react";
 export const metadata: Metadata = {
   title: "Next.js Data Table | TailAdmin - Next.js Dashboard Template",
   description:
-    "This is Next.js Data Table  page for TailAdmin  Tailwind CSS Admin Dashboard Template",
-  // other metadata
+    "This is Next.js Data Table page for TailAdmin Next.js Dashboard Template",
 };
 
-export default function DataTables() {
+export default function DataTablePage() {
   return (
     <div>
       <PageBreadcrumb pageTitle="Data Table" />
+
       <div className="space-y-6">
         <ComponentCard title="Data Table 1">
           <DataPagination />
