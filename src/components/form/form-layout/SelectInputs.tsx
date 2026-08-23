@@ -25,14 +25,6 @@ export default function SelectInputs() {
 
   const [message, setMessage] = useState("");
 
-  const multiOptions = [
-    { value: "1", text: "Option 1", selected: false },
-    { value: "2", text: "Option 2", selected: false },
-    { value: "3", text: "Option 3", selected: false },
-    { value: "4", text: "Option 4", selected: false },
-    { value: "5", text: "Option 5", selected: false },
-  ];
-
   return (
     <ComponentCard title="Example Form">
       <div className="space-y-6">

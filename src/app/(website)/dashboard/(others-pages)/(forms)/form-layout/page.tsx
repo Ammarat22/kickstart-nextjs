@@ -2,7 +2,6 @@ import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import DefaultInputs from "@/components/form/form-layout/DefaultInputs";
 import FileInputExample from "@/components/form/form-layout/FileInputExample";
 import InputGroup from "@/components/form/form-layout/InputGroup";
-import RadioButtons from "@/components/form/form-layout/RadioButtons";
 import SelectInputs from "@/components/form/form-layout/SelectInputs";
 import { Metadata } from "next";
 import React from "react";
@@ -25,7 +24,6 @@ export default function FormLayout() {
         <div className="space-y-6">
           <InputGroup />
           <FileInputExample />
-          <RadioButtons />
         </div>
       </div>
     </div>
